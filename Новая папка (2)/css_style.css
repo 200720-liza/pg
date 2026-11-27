@@ -1,0 +1,644 @@
+:root {
+  --hyundai-blue: #002c5f;
+  --hyundai-light: #00aad2;
+  --bg: #0a0f18;
+  --bg-card: #121a28;
+  --bg-elevated: #1a2438;
+  --text: #e8edf5;
+  --text-muted: #8b9cb8;
+  --border: rgba(255, 255, 255, 0.08);
+  --radius: 14px;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --font: 'Manrope', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--hyundai-light);
+}
+
+.container {
+  width: min(1200px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 15, 24, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.logo__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--hyundai-blue), var(--hyundai-light));
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.nav {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--hyundai-light);
+}
+
+.header__phone {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  padding: 4rem 0 5rem;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 20%, rgba(0, 170, 210, 0.15), transparent),
+    radial-gradient(ellipse 60% 50% at 10% 80%, rgba(0, 44, 95, 0.4), transparent),
+    linear-gradient(180deg, #0d1525 0%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+}
+
+.hero__layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.hero__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero__brand {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+.hero__logo {
+  width: clamp(120px, 14vw, 200px);
+  height: auto;
+  filter: brightness(1.15) drop-shadow(0 10px 28px rgba(0, 170, 210, 0.35));
+}
+
+.hero__tag {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  background: rgba(0, 170, 210, 0.15);
+  border: 1px solid rgba(0, 170, 210, 0.3);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--hyundai-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  max-width: 20ch;
+  margin-bottom: 1rem;
+}
+
+.hero__desc {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 52ch;
+}
+
+/* Sections */
+.main {
+  padding-bottom: 4rem;
+}
+
+.section {
+  margin-top: 3.5rem;
+}
+
+.section__head {
+  margin-bottom: 1.75rem;
+}
+
+.section__head h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.section__head p {
+  color: var(--text-muted);
+}
+
+/* Advantages */
+.section--advantages {
+  margin-top: 0;
+  padding: 3.5rem 0;
+  background: var(--bg-card);
+  border-block: 1px solid var(--border);
+}
+
+.advantages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.advantage {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.advantage:hover {
+  border-color: rgba(0, 170, 210, 0.35);
+  transform: translateY(-2px);
+}
+
+.advantage__icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 170, 210, 0.12);
+  border-radius: 12px;
+  color: var(--hyundai-light);
+  margin-bottom: 1rem;
+}
+
+.advantage h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.advantage p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Grid / Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.card__visual {
+  position: relative;
+  height: 200px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 25%, #0a0f18), var(--bg-elevated));
+  overflow: hidden;
+}
+
+.card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card__img {
+  transform: scale(1.04);
+}
+
+.card__badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card__body {
+  padding: 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.card__head h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.card__year {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.card__body-type {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.card__specs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.card__specs strong {
+  color: var(--hyundai-light);
+}
+
+.card__price {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+/* Gallery */
+.section--gallery {
+  padding: 1rem 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.gallery__item {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 0;
+}
+
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.gallery__item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery__item figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Zero Block */
+.section--zero {
+  padding: 1rem 0;
+}
+
+.zero-block {
+  position: relative;
+  border: 2px dashed rgba(0, 170, 210, 0.4);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 12px,
+      rgba(0, 170, 210, 0.03) 12px,
+      rgba(0, 170, 210, 0.03) 24px
+    ),
+    var(--bg-card);
+}
+
+.zero-block__label {
+  position: absolute;
+  top: -0.75rem;
+  left: 1.5rem;
+  padding: 0.25rem 0.85rem;
+  background: var(--hyundai-light);
+  color: var(--hyundai-blue);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 6px;
+}
+
+.zero-block__content h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.zero-block__content > p {
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin-bottom: 1.75rem;
+}
+
+.zero-block__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.zero-block__card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.zero-block__num {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--hyundai-light);
+  margin-bottom: 0.5rem;
+}
+
+.zero-block__card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.zero-block__card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Contacts */
+.section--contacts {
+  padding-bottom: 1rem;
+}
+
+.contacts {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.contacts__info {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.contacts__item h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--hyundai-light);
+  margin-bottom: 0.4rem;
+}
+
+.contacts__item p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.contacts__item a {
+  text-decoration: none;
+}
+
+.contacts__item a:hover {
+  text-decoration: underline;
+}
+
+.contacts__map {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  min-height: 360px;
+  background: var(--bg-card);
+}
+
+.contacts__map iframe {
+  width: 100%;
+  height: 360px;
+  border: 0;
+  display: block;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  margin-top: 2rem;
+  background: var(--bg-card);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.footer__nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.footer__nav a:hover {
+  color: var(--hyundai-light);
+}
+
+.footer__copy {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  width: 100%;
+  text-align: center;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero__layout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__brand {
+    align-self: center;
+  }
+
+  .contacts {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header__inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0.75rem 0;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .header__phone {
+    font-size: 0.85rem;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer__brand {
+    justify-content: center;
+  }
+
+  .footer__nav {
+    justify-content: center;
+  }
+}
